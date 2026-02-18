@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="value" placeholder="Enter">
+    <button onclick="search()">Search</button>
+    <div id="output"></div>
+    <script>
+        function search(){
+            const letter=document.getElementById("value").value.toLowerCase();
+            const output=document.getElementById("output");
+            fetch(`https://www.themealdb.com/api/json/v1/1/search.php?f=${letter}`)
+            .then(res=>res.json())
+            .then(data=>{
+                console.log(data);
+                data.meals.forEach(meal=>{
+                    output.innerHTML+=`
+                    <span><img src="${meal.strMealThumb}" height="100px"><br>
+                    ${meal.strMeal}</span>`
+                })
+            }).catch(err=>console.log(err)
+            )
+        }
+    </script>
+</body>
+</html>

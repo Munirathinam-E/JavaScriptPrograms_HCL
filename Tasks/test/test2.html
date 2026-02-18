@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="search" placeholder="">
+    <button onclick="searchMeal()">click</button>
+    <div id="meals"></div>
+    <script>
+        const container=document.getElementById("meals");
+function searchMeal(){
+    const input=document.getElementById("search").value.trim().toLowerCase();
+    if(!input){
+        alert("enetr");
+        return;
+    }
+    fetchMeal(input);
+}
+function fetchMeal(value){
+    fetch(`https://www.themealdb.com/api/json/v1/1/search.php?f=${value}`)
+    .then(res=>res.json()).then(data=>display(data.meals));
+}
+function display(meals){
+    container.innerHTML="";
+    meals.forEach(meal=>{
+        const div=document.createElement("div");
+         div.innerHTML=`
+    <h3>${meal.strMeal}</h3>
+    <img src="${meal.strMealThumb}">
+    <hr>
+    `
+    container.appendChild(div);
+    });
+}
+    </script>
+</body>
+</html>

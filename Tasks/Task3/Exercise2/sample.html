@@ -1,0 +1,126 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="value" placeholder="Enter meal">
+    <button id="search" onclick="searchMeal()">Search</button>
+    <div id="output"></div>
+    <script>
+        function searchMeal(){
+            const value=document.getElementById("value").value.toLowerCase();
+            const output=document.getElementById("output");
+            output.innerHTML="";
+            fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${value}`).then(res=>res.json()).then(data=>{
+                if(!data.meals){
+                    output.innerHTML="<p>Not found</p>";
+                    return;
+                }
+                data.meals.forEach(meal=>{
+                    let ingredients="";
+                    for(let i=1;i<=20;i++){
+                        const ing=meal[`strIngredient${i}`];
+                        if(ing && ing!==""){
+                            ingredients+=ing+",";
+                        }
+                    }
+                    output.innerHTML+=`
+                    <div>
+                        <img src="${meal.strMealThumb}"><br>
+                        ${meal.strMeal}<br>
+                        ${meal.strCategory}<br>
+                        ${meal.strArea}<br>
+                        ${ingredients}<br>
+                    </div>`
+                })
+            }).catch(err=>console.log(err)
+            )
+        }
+    </script>
+</body>
+</html> -->
+
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="value" placeholder="Enter">
+    <button id="search" onclick="searchMeal()">Search</button>
+    <div id="output"></div> 
+    <script>
+        function searchMeal(){
+            const value=document.getElementById("value").value.toLowerCase();
+            const output=document.getElementById("output");
+            output.innerHTML="";
+            fetch("https://www.themealdb.com/api/json/v1/1/search.php?s=").then(res=>res.json()).then(data=>{
+                if(!data.meals){
+                    output.innerHTML+="<p>No meals found</p>";
+                    return;
+                }
+                const filtered=data.meals.filter(meal=>meal.strMeal.toLowerCase().endsWith(value));
+                if(filtered.length==0){
+                   output.innerHTML+="<p>No meals found</p>";
+                   return; 
+                }
+                filtered.forEach(meal=>{
+                    let ingredients="";
+                    for(let i=1;i<=20;i++){
+                        const ing=meal[`strIngredient${i}`];
+                        if(ing && ing!=="")
+                        ingredients+=ing+",";
+                    }
+                    output.innerHTML+=`
+                    <div>
+                        <img src="${meal.strMealThumb}"><br>
+                        ${meal.strMeal}<br>
+                        ${meal.strCategory}<br>
+                        ${meal.strArea}<br>
+                        ${ingredients}<br>
+                    </div>`
+                })
+            })
+        }
+    </script>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="value" placeholder="Enter">
+    <button id="search" onclick="searchCounries()">Search</button>
+    <div id="output"></div> 
+    <script>
+        function searchCounries(){
+            const value=document.getElementById("value").value.toLowerCase();
+            const output=document.getElementById("output");
+            output.innerHTML+="";
+            fetch("https://restcountries.com/v3.1/all?fields=name,capital,flags,currencies,population,cca2").then(res=>res.json()).then(data=>{
+                const filtered=data.filter(country=>country.name.common.toLowerCase()===value || country.cca2.toLowerCase()===value);
+                filtered.forEach(country=>{
+                    output.innerHTML+=`
+                    <div>
+                        <img src="${country.flags.png}"><br>
+                        ${country.name.common}<br>
+                        ${country.cca2}<br>
+                        ${country.capital?country.capital[0]:"NA"}<br>
+                    </div>`
+                })
+            }).catch(err=>console.log())
+        }
+    </script>
+</body>
+</html>

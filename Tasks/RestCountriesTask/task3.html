@@ -1,0 +1,59 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="value" placeholder="Enter">
+    <button onclick="searchMeal()">Search</button>
+    <div id="output"></div>
+    <script>
+        function searchMeal(){
+            const value=document.getElementById("value").value.toLowerCase();
+            const output=document.getElementById("output");
+            fetch(`https://www.themealdb.com/api/json/v1/1/filter.php?i=${value}`).then(res=>res.json()).then(data=>{
+                data.meals.forEach(meal=>{
+                    output.innerHTML+=`
+                    <img src="${meal.strMealThumb}"><br>
+                    ${meal.strMeal}<hr>`
+                })
+            }).catch(err=>console.log(err)
+            )
+        }
+    </script>
+</body>
+</html> -->
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="value" placeholder="Enter">
+    <button onclick="searchCountry()">Search</button>
+    <div id="output"></div>
+    <script>
+        function searchCountry(){
+            const value=document.getElementById("value").value.toLowerCase();
+            const output=document.getElementById("output");
+            fetch("https://restcountries.com/v3.1/all?fields=name,capital,flags,currencies,population,cca2,region").then(res=>res.json()).then(data=>{
+                const filtered=data.filter(country=>country.cca2.toLowerCase()===value);
+                filtered.forEach(country=>{
+                    output.innerHTML+=`
+                    <img src="${country.flags.png}" height="200px"><br>
+                    ${country.name.common}<br>
+                    ${country.cca2}<hr>`
+                })
+            }).catch(err=>console.log(err));
+        }
+    </script>
+</body>
+</html>

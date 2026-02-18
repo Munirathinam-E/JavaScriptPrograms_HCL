@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="name">
+    <button onclick="print()">Click</button>
+    <p id="demo"></p>
+    <script>
+        function print(){
+        let name=document.getElementById("name").value;
+        let ptag=document.getElementById("demo");
+        if(name===null || name===""){
+            ptag.innerHTML="You haven't enter anything";
+        }else{
+            ptag.innerHTML="You have entered "+name;
+        }
+    }
+    </script>
+</body>
+</html>

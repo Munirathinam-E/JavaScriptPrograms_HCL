@@ -1,0 +1,64 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="value" placeholder="Enter">
+    <button id="search" onclick="searchCounries()">Search</button>
+    <div id="output"></div> 
+    <script>
+        function searchCounries(){
+            const value=document.getElementById("value").value.toLowerCase();
+            const output=document.getElementById("output");
+            output.innerHTML="";
+            fetch("https://restcountries.com/v3.1/all?fields=name,capital,flags,currencies,population,cca2").then(res=>res.json()).then(data=>{
+                const filtered=data.filter(country=>country.name.common.toLowerCase()===value || country.cca2.toLowerCase()===value || (country.capital && country.capital[0] && country.capital[0].toLowerCase()===value));
+                filtered.forEach(country=>{
+                    output.innerHTML+=`
+                    <div>
+                        <img src="${country.flags.png}"><br>
+                        ${country.name.common}<br>
+                        ${country.cca2}<br>
+                        ${country.capital?country.capital[0]:"NA"}<br>
+                    </div>`
+                })
+            }).catch(err=>console.log(err))
+        }
+    </script>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="value" placeholder="Enter">
+    <button id="search" onclick="searchMeal()">Search</button>
+    <div id="output"></div> 
+    <script>
+        function searchMeal(){
+            const value=document.getElementById("value").value.toLowerCase();
+            const output=document.getElementById("output");
+            output.innerHTML="";
+            fetch(`https://www.themealdb.com/api/json/v1/1/filter.php?i=${value}`).then(res=>res.json()).then(data=>{
+                console.log(data);
+                data.meals.forEach(meal=>{
+                    output.innerHTML+=`
+                    
+                        <img src="${meal.strMealThumb}"><br>
+                        ${meal.strMeal}<br>
+                       
+                   `
+                })
+            })
+        }
+    </script>
+</body>
+</html>

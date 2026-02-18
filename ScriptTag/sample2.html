@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="demo"></p>
+    <script>
+        let a=10;
+        var b=10;
+        var res;
+        console.log(a+b);
+        document.write("<h1>Hello</h1>");
+        function display(){
+            document.getElementById("demo").innerHTML="You clicked me";
+            alert("Hey");
+            res=confirm("Are you above 18 to vote?");
+            if(res){
+                document.getElementById("demo").innerHTML="You eligible to vote";
+            }else{
+                document.getElementById("demo").innerHTML="You not eligible to vote";
+            }
+        }
+    </script>
+    <button onclick="display()">Click</button>
+</body>
+</html>

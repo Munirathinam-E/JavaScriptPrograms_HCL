@@ -1,0 +1,73 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="value" placeholder="Enter">
+    <button onclick="searchMeal()" id="search">Search</button>
+    <div id="output"></div>
+    <script>
+        function searchMeal(){
+            const value=document.getElementById("value").value.toLowerCase();
+            const output=document.getElementById("output");
+            output.innerHTML="";
+            fetch(`https://www.themealdb.com/api/json/v1/1/filter.php?i=${value}`).then(res=>res.json()).then(data=>{
+                console.log(data.meal);
+                data.meals.forEach(meal=>{
+                    output.innerHTML+=`
+                    <img src="${meal.strMealThumb}"><br>
+                    ${meal.strMeal}<br>`
+                })
+            }).catch(err=>console.log(err));
+        }
+    </script>
+</body>
+</html> -->
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="value" placeholder="Enter">
+    <button onclick="searchCounries()" id="search">Search</button>
+    <div id="output"></div>
+    <script>
+        function searchCounries(){
+            const capital=document.getElementById("value").value.toLowerCase();
+            const output=document.getElementById("output");
+            output.innerHTML="";
+            fetch(`https://restcountries.com/v3.1/capital/${capital}`).then(res=>res.json()).then(data=>{
+                //const filtered=data.filter(country=>country.region.toLowerCase()===value);
+                //country.region
+                //country.cca2
+                //country.name.common
+                //country=>country.capital && country.capital[0] && country.capital[0].toLowerCase()===value
+                if(!Array.isArray(data) || data.length===0){
+                    output.innerHTML=`<p>No</p>`;
+                    return;
+                }
+                data.forEach(country=>{
+                    output.innerHTML+=`
+                    <img src="${country.flags.png}" height="20px"><br>
+                    ${country.name.common}<br>
+                    ${country.cca2}<br>
+                    ${country.region}<br>
+                    ${country.capital[0]}<hr>`
+                })
+            }).catch(err=>console.log(err))
+        }
+    </script>
+</body>
+</html>

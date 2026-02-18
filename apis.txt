@@ -1,0 +1,10 @@
+countries = "https://restcountries.com/v3.1/all?fields=name,capital,flags,currencies,population,cca2,region"
+
+meal db 
+
+meal name = https://www.themealdb.com/api/json/v1/1/search.php?s=${value}
+first leter = `https://www.themealdb.com/api/json/v1/1/search.php?f=${letter}`
+last leter = "https://www.themealdb.com/api/json/v1/1/search.php?s="
+category =`https://www.themealdb.com/api/json/v1/1/filter.php?c=${category}`
+area = `https://www.themealdb.com/api/json/v1/1/filter.php?a=${area}`
+ingrediant = `https://www.themealdb.com/api/json/v1/1/filter.php?i=${value}`
